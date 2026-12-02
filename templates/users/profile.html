@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<section class="profile-wrap">
+    <div class="profile-header">
+        <div>
+            <h1>Profile</h1>
+            <p class="profile-note">Manage your account and personal information.</p>
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="profile-messages" aria-live="polite">
+        {% for message in messages %}
+        <p class="profile-message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="profile-layout">
+        <article class="profile-card">
+            <h2 class="profile-card-title">Account details</h2>
+            <dl class="profile-list">
+                <div class="profile-list-item">
+                    <dt>Username</dt>
+                    <dd>{{ user.username }}</dd>
+                </div>
+                <div class="profile-list-item">
+                    <dt>Name</dt>
+                    <dd>{% if full_name %}{{ full_name }}{% else %}Not provided{% endif %}</dd>
+                </div>
+                <div class="profile-list-item">
+                    <dt>Email</dt>
+                    <dd>{% if user.email %}{{ user.email }}{% else %}Not provided{% endif %}</dd>
+                </div>
+                <div class="profile-list-item">
+                    <dt>Member since</dt>
+                    <dd>{{ user.date_joined|date:"F j, Y" }}</dd>
+                </div>
+            </dl>
+        </article>
+
+        <article class="profile-card">
+            <h2 class="profile-card-title">Personal information</h2>
+            {% if has_personal_info %}
+            <dl class="profile-list">
+                <div class="profile-list-item">
+                    <dt>Phone</dt>
+                    <dd>{% if profile.phone %}{{ profile.phone }}{% else %}Not provided{% endif %}</dd>
+                </div>
+                <div class="profile-list-item">
+                    <dt>City</dt>
+                    <dd>{% if profile.city %}{{ profile.city }}{% else %}Not provided{% endif %}</dd>
+                </div>
+            </dl>
+            {% else %}
+            <p class="profile-empty">No personal information has been added yet.</p>
+            <p class="profile-note">Use the edit profile page to add your phone number and city.</p>
+            {% endif %}
+        </article>
+    </div>
+</section>
+
+<div style="display: flex; gap: 10px; margin-top: 20px;">
+    <a href="{% url 'profile_edit' %}" class="btn-save" style="color: white;">Edit profile</a>
+    <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" class="btn-save"
+            style="color: white; background-color: #d9534f; border: none; cursor: pointer;">Logout</button>
+    </form>
+</div>
+{% endblock %}

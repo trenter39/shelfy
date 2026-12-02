@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Add product{% endblock %}
+
+{% block content %}
+<div class="action-header">
+    <h1>Add new product</h1>
+    <p class="action-note">Write essential information about your product.</p>
+</div>
+<form method="post" action="{% url 'add_product' %}">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+    <div class="error-messages" style="color: red; margin-bottom: 15px;">
+        {{ form.non_field_errors }}
+    </div>
+    {% endif %}
+
+    {% for field in form %}
+    <div class="form-group">
+        {{ field.label_tag }}
+
+        <div class="field-input-group">
+            {{ field }}
+            {% if field.errors %}
+            <ul class="field-errors">
+                {% for error in field.errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn-save">Add product</button>
+        <a href="{% url 'products' %}" class="link-discard">Discard</a>
+    </div>
+</form>
+{% endblock %}
