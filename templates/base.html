@@ -11,22 +11,37 @@
 </head>
 
 <body>
-    <header>
+    <header class="site-header">
         <a href="{% url 'products' %}" class="site-brand">
             <img src="{% static 'images/logo.svg' %}" alt="Shelfy" class="logo">
         </a>
-        <nav>
-            <a href="{% url 'products' %}">Products</a>
-            <a href="{% url 'category_list' %}">Categories</a>
-            <a href="{% url 'add_product' %}">+ Add product</a>
-            <div class="nav-auth-links">
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="nav-primary">
+                <a href="{% url 'products' %}">Products</a>
+                <a href="{% url 'category_list' %}">Categories</a>
+            </div>
+            <div class="nav-actions">
                 {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}">Dashboard</a>
-                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'dashboard' %}" class="nav-item">
+                    <img src="{% static 'images/inventory.svg' %}" alt="" class="nav-icon">
+                    <span>Inventory</span>
+                </a>
+                <a href="{% url 'profile' %}" class="nav-item">
+                    <img src="{% static 'images/profile.svg' %}" alt="" class="nav-icon">
+                    <span>Profile</span>
+                </a>
                 {% else %}
                 <a href="{% url 'login' %}">Sign in</a>
                 <a href="{% url 'register' %}">Sign up</a>
                 {% endif %}
+                <span class="nav-item nav-item-disabled" aria-disabled="true">
+                    <img src="{% static 'images/cart.svg' %}" alt="" class="nav-icon">
+                    <span>Cart</span>
+                </span>
+                <a href="{% url 'add_product' %}" class="nav-add-product">
+                    <img src="{% static 'images/plus.svg' %}" alt="" class="nav-icon">
+                    <span>Add product</span>
+                </a>
             </div>
         </nav>
     </header>

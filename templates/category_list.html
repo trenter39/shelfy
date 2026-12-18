@@ -13,7 +13,7 @@
         <a href="{% url 'category_detail' category.slug %}" class="product-card-link category-card-link" aria-label="Open details for {{ category.name }}">
             <article class="product-card category-card">
                 <div class="category-card-heading">
-                    <h2 class="product-card-name category-card-name">{{ category.name }}</h2>
+                    <h2 class="product-card-name category-card-name" title="{{ category.name }}">{{ category.name|truncatechars:30 }}</h2>
                     <span class="category-card-count">{{ category.product_count }} products</span>
                 </div>
             </article>

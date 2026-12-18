@@ -21,7 +21,14 @@
         {{ field.label_tag }}
 
         <div class="field-input-group">
-            {{ field }}
+            {%if field.name == 'category' and not form.has_categories %}
+                <p class="no-options">No categories available to choose from.</p>
+            {% elif field.name == 'tags' and not form.has_tags %}
+                <p class="no-options">No tags available to choose from.</p>
+            {% else %}
+                {{ field }}
+            {% endif %}
+
             {% if field.errors %}
             <ul class="field-errors">
                 {% for error in field.errors %}

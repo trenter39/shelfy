@@ -13,9 +13,14 @@ class ProductForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['category'].queryset = Category.objects.order_by('name')
-        self.fields['tags'].queryset = Tag.objects.order_by('name')
-    
+        categories = Category.objects.order_by('name')
+        tags = Tag.objects.order_by('name')
+        self.fields['category'].queryset = categories
+        self.fields['tags'].queryset = tags
+
+        self.has_categories = categories.exists()
+        self.has_tags = tags.exists()
+
     def clean_price(self):
         price = self.cleaned_data.get('price')
 

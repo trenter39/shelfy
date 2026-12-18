@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Products{% endblock %}
 
@@ -19,20 +20,44 @@
             <section class="sidebar-section">
                 <h3>Categories</h3>
                 {% for category in all_categories %}
+                    {% if forloop.counter == 6 %}
+                        <button type="button" class="sidebar-more-toggle" data-show-more aria-controls="category-more-options" aria-expanded="false">Show more</button>
+                        <div class="sidebar-more-options" id="category-more-options" hidden>
+                    {% endif %}
                     <label class="sidebar-option">
                         <input type="checkbox" name="category" value="{{ category.id }}" {% if category.id|stringformat:"s" in selected_categories %}checked{% endif %}>
                         <span>{{ category.name }}</span>
                     </label>
+                    {% if forloop.last %}
+                        {% if forloop.counter > 5 %}
+                            <button type="button" class="sidebar-more-toggle" data-show-less aria-controls="category-more-options" aria-expanded="true" hidden>Show less</button>
+                        </div>
+                        {% endif %}
+                    {% endif %}
+                {% empty %}
+                    <p class="no-options">No categories available to choose from.</p>
                 {% endfor %}
             </section>
 
             <section class="sidebar-section">
                 <h3>Tags</h3>
                 {% for tag in all_tags %}
+                    {% if forloop.counter == 6 %}
+                        <button type="button" class="sidebar-more-toggle" data-show-more aria-controls="tag-more-options" aria-expanded="false">Show more</button>
+                        <div class="sidebar-more-options" id="tag-more-options" hidden>
+                    {% endif %}
                     <label class="sidebar-option">
                         <input type="checkbox" name="tag" value="{{ tag.id }}" {% if tag.id|stringformat:"s" in selected_tags %}checked{% endif %}>
                         <span>{{ tag.name }}</span>
                     </label>
+                    {% if forloop.last %}
+                        {% if forloop.counter > 5 %}
+                            <button type="button" class="sidebar-more-toggle" data-show-less aria-controls="tag-more-options" aria-expanded="true" hidden>Show less</button>
+                        </div>
+                        {% endif %}
+                    {% endif %}
+                {% empty %}
+                    <p class="no-options">No tags available to choose from.</p>
                 {% endfor %}
             </section>
 
@@ -82,7 +107,7 @@
                     <article class="product-card">
                         <p class="product-card-category">{{ product.category.name }}</p>
                         <h2 class="product-card-name">{{ product.name }}</h2>
-                        <p class="product-card-price">{{ product.price|floatformat:2 }} UAH</p>
+                        <p class="product-card-price">{{ product.price|floatformat:2 }} ₴</p>
                     </article>
                 </a>
             {% empty %}
@@ -111,4 +136,5 @@
         {% endif %}
     </section>
 </div>
+<script src="{% static 'js/products.js' %}" defer></script>
 {% endblock %}
