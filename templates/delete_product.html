@@ -1,15 +1,15 @@
-{% extends 'base.html' %}
-
-{% block title %}Confirm deletion{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Confirm deletion{% endblock %} {% block content %}
 <div class="action-header">
     <h1>Confirm deletetion?</h1>
-    <p class="action-note">Are you sure you want to delete the product "<strong>{{ product.name }}</strong>"?</p>
+    <p class="action-note">
+        Are you sure you want to delete the product "<strong>{{ product.name }}</strong>"?
+    </p>
 </div>
-
-<form method="post" action="{% url 'delete_product' product.pk %}"
-    style="margin-top: 20px; display: flex; gap: 10px;">
+<form method="post"
+      action="{% url 'delete_product' product.pk %}"
+      style="margin-top: 20px;
+             display: flex;
+             gap: 10px">
     {% csrf_token %}
     <button type="submit" class="btn-save">Delete</button>
     <a href="{% url 'products' %}" class="link-discard">Discard</a>

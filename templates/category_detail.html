@@ -1,27 +1,21 @@
-{% extends 'base.html' %}
-
-{% block title %} Category Detail: {{ category.name }}{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Category Detail: {{ category.name }}{% endblock %} {% block content %}
 <h1>Category: {{ category.name }}</h1>
-
-<p><a href="{% url 'category_list' %}">&laquo; Back to categories</a></p>
-
+<p><a href="{% url 'category_list' %}">« Back to categories</a></p>
 <h3>Products in this category:</h3>
-
 {% if category.products.all %}
-<div class="product-cards-grid">
-{% for product in category.products.all %}
-<a href="{% url 'product_detail' product.pk %}" class="product-card-link"
-    aria-label="Open details for {{ product.name }}">
-    <article class="product-card">
-        <h2 class="product-card-name">{{ product.name }}</h2>
-        <p class="product-card-price">{{ product.price|floatformat:2 }} ₴</p>
-    </article>
-</a>
-{% endfor %}
-</div>
+    <div class="product-cards-grid">
+        {% for product in category.products.all %}
+            <a href="{% url 'product_detail' product.pk %}"
+               class="product-card-link"
+               aria-label="Open details for {{ product.name }}">
+                <article class="product-card">
+                    <h2 class="product-card-name">{{ product.name }}</h2>
+                    <p class="product-card-price">{{ product.price|floatformat:2 }} ₴</p>
+                </article>
+            </a>
+        {% endfor %}
+    </div>
 {% else %}
-<p>There are no products in this category yet.</p>
+    <p>There are no products in this category yet.</p>
 {% endif %}
 {% endblock %}

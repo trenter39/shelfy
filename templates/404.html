@@ -1,11 +1,10 @@
-{% extends 'base.html' %}
-
-{% block title %}Page not found{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Page not found{% endblock %} {% block content %}
 <div class="action-header">
     <h1>Page not found</h1>
-    <p class="action-note">We couldn't find that page. Head to the products page to browse the catalog.</p>
+    <p class="action-note">
+        We couldn't find that page. Head to the products page to browse the
+        catalog.
+    </p>
     <p><a href="{% url 'products' %}">Go to products</a></p>
 </div>
 {% endblock %}

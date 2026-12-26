@@ -1,46 +1,37 @@
-{% extends 'base.html' %}
-
-{% block title %}{{ product.name }}{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}{{ product.name }}{% endblock %} {% block content %}
 <section class="product-detail-wrap">
     <p class="product-detail-title">Product detail</p>
-
     <div class="product-detail-layout">
         <article class="product-detail-card">
             <p class="product-detail-category">{{ product.category.name }}</p>
-
             <h1 class="product-detail-name">{{ product.name }}</h1>
-
             <p class="product-detail-stock">In stock: {{ product.stock }} pcs.</p>
-
             <p class="product-detail-price">{{ product.price|floatformat:2 }} ₴</p>
             <section class="product-detail-section">
                 <h2 class="product-detail-section-title">Tags</h2>
                 <div class="product-detail-tags">
                     {% for tag in product.tags.all %}
-                    <span class="product-detail-tag">{{ tag.name }}</span>
+                        <span class="product-detail-tag">{{ tag.name }}</span>
                     {% empty %}
-                    <span class="product-detail-muted">No tags</span>
+                        <span class="product-detail-muted">No tags</span>
                     {% endfor %}
                 </div>
             </section>
-
             <section class="product-detail-section">
                 <h2 class="product-detail-section-title">Description</h2>
                 <p class="product-detail-description">{{ product.description|linebreaksbr }}</p>
             </section>
         </article>
-        {% if request.user == product.seller %}
+        {% if request.user.is_staff %}
             <aside class="product-detail-actions" aria-label="Product actions">
                 <a href="{% url 'edit_product' product.pk %}" class="btn-save">Edit product</a>
-                <a href="{% url 'delete_product' product.pk %}" class="product-detail-delete">Delete product</a>
+                <a href="{% url 'delete_product' product.pk %}"
+                   class="product-detail-delete">Delete product</a>
             </aside>
         {% endif %}
     </div>
-
     <p class="product-detail-backline">
-        <a href="{% url 'products' %}" class="link-discard">&laquo; Back to products</a>
+        <a href="{% url 'products' %}" class="link-discard">« Back to products</a>
     </p>
 </section>
 {% endblock %}

@@ -1,45 +1,31 @@
-{% extends 'base.html' %}
-
-{% block title %}Add product{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Add product{% endblock %} {% block content %}
 <div class="action-header">
     <h1>Add new product</h1>
     <p class="action-note">Write essential information about your product.</p>
 </div>
 <form method="post" action="{% url 'add_product' %}">
     {% csrf_token %}
-
     {% if form.non_field_errors %}
-    <div class="error-messages" style="color: red; margin-bottom: 15px;">
-        {{ form.non_field_errors }}
-    </div>
+        <div class="error-messages" style="color: red; margin-bottom: 15px">{{ form.non_field_errors }}</div>
     {% endif %}
-
     {% for field in form %}
-    <div class="form-group">
-        {{ field.label_tag }}
-
-        <div class="field-input-group">
-            {%if field.name == 'category' and not form.has_categories %}
-                <p class="no-options">No categories available to choose from.</p>
-            {% elif field.name == 'tags' and not form.has_tags %}
-                <p class="no-options">No tags available to choose from.</p>
-            {% else %}
-                {{ field }}
-            {% endif %}
-
-            {% if field.errors %}
-            <ul class="field-errors">
-                {% for error in field.errors %}
-                <li>{{ error }}</li>
-                {% endfor %}
-            </ul>
-            {% endif %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            <div class="field-input-group">
+                {% if field.name == "category" and not form.has_categories %}
+                    <p class="no-options">No categories available to choose from.</p>
+                {% elif field.name == "tags" and not form.has_tags %}
+                    <p class="no-options">No tags available to choose from.</p>
+                {% else %} {{ field }} {% endif %} {% if field.errors %}
+                <ul class="field-errors">
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
         </div>
-    </div>
     {% endfor %}
-
     <div class="form-actions">
         <button type="submit" class="btn-save">Add product</button>
         <a href="{% url 'products' %}" class="link-discard">Discard</a>

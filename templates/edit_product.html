@@ -1,31 +1,24 @@
-{% extends 'base.html' %}
-
-{% block title %}Edit product{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Edit product{% endblock %} {% block content %}
 <div class="action-header">
     <h1>Edit product: {{ product.name }}</h1>
     <p class="action-note">Change some information about your product and save changes.</p>
 </div>
-<form method="POST" action="{% url 'edit_product' product.pk %}">
+<form method="post" action="{% url 'edit_product' product.pk %}">
     {% csrf_token %}
-
     {% for field in form %}
-    <div class="form-group">
-        {{ field.label_tag }}
-        <div class="field-input-group">
-            {{ field }}
-            {% if field.errors %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            <div class="field-input-group">
+                {{ field }} {% if field.errors %}
                 <ul class="field-errors">
                     {% for error in field.errors %}
                         <li>{{ error }}</li>
                     {% endfor %}
                 </ul>
-            {% endif %}
+                {% endif %}
+            </div>
         </div>
-    </div>
     {% endfor %}
-
     <div class="form-actions">
         <button type="submit" class="btn-save">Edit product</button>
         <a href="{% url 'products' %}" class="link-discard">Discard</a>

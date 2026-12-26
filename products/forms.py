@@ -28,3 +28,13 @@ class ProductForm(forms.ModelForm):
             raise forms.ValidationError("Price cannot be negative or zero.")
 
         return price
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ['name', 'description']
+
+class TagForm(forms.ModelForm):
+    class Meta:
+        model = Tag
+        fields = ['name']

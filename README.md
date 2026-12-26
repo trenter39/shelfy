@@ -6,13 +6,13 @@ Shelfy is a Django web application for browsing products and letting users list 
 
 Run these commands from the project directory:
 
-```powershell
+```
 py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py collectstatic --noinput
-python manage.py runserver
+.\.venv\Scripts\Activate
+py -m pip install -r requirements.txt
+py manage.py migrate
+py manage.py collectstatic --noinput
+py manage.py runserver
 ```
 
 Open the local address printed by Django, usually `http://127.0.0.1:8000/`.

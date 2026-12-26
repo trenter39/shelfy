@@ -1,14 +1,9 @@
-{% extends 'base.html' %}
-
-{% block title %}Inventory{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Inventory{% endblock %} {% block content %}
 <div class="inventory-page">
     <div class="inventory-header">
         <h1 class="inventory-title">Inventory</h1>
         <a href="{% url 'add_product' %}" class="btn-save btn-add-product">+ Add Product</a>
     </div>
-
     <section class="dashboard-stats" aria-label="Inventory summary">
         <div class="dashboard-stat-card">
             <p class="dashboard-stats-label">Total Listings</p>
@@ -19,10 +14,11 @@
             <p class="dashboard-stats-value">{{ total_value|floatformat:"g" }} ₴</p>
         </div>
     </section>
-
     <div class="product-cards-grid inventory-grid">
         {% for product in products %}
-            <a href="{% url 'product_detail' product.pk %}" class="product-card-link" aria-label="Open details for {{ product.name }}">
+            <a href="{% url 'product_detail' product.pk %}"
+               class="product-card-link"
+               aria-label="Open details for {{ product.name }}">
                 <article class="product-card">
                     <span class="product-card-category">{{ product.category.name }}</span>
                     <h2 class="product-card-name">{{ product.name }}</h2>
@@ -33,23 +29,14 @@
             <p class="products-empty">You don't have any products yet.</p>
         {% endfor %}
     </div>
-
     {% if is_paginated %}
         <div class="pagination product-list-pagination">
             {% if page_obj.has_previous %}
-                <a href="?page={{ page_obj.previous_page_number }}">
-                    &laquo; Previous
-                </a>
+                <a href="?page={{ page_obj.previous_page_number }}">« Previous</a>
             {% endif %}
-
-            <span class="pagination-info">
-                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-            </span>
-
+            <span class="pagination-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
             {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">
-                    Next &raquo;
-                </a>
+                <a href="?page={{ page_obj.next_page_number }}">Next »</a>
             {% endif %}
         </div>
     {% endif %}
