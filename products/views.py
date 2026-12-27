@@ -23,8 +23,12 @@ class UserProductListView(OwnerRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
         qs = self.get_queryset()
         context['total_count'] = qs.count()
-        aggregated_data = qs.aggregate(total_inventory_value=Sum('total_item_value'))
+        aggregated_data = qs.aggregate(
+            total_inventory_value=Sum('total_item_value'),
+            total_inventory_stock=Sum('stock')
+        )
         context['total_value'] = aggregated_data['total_inventory_value'] or 0
+        context['total_stock'] = aggregated_data['total_inventory_stock'] or 0
         return context
 
 class ProductListView(ListView):
@@ -77,6 +81,11 @@ class ProductDetailView(DetailView):
     model = Product
     template_name = 'product_detail.html'
     context_object_name = 'product'
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(**kwargs)
+        context["total_shelf_value"] = product.price * product.stock
+        return context
 
 class ProductCreateView(OwnerRequiredMixin, CreateView):
     model = Product

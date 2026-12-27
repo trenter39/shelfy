@@ -2,155 +2,211 @@
 {% load static %}
 {% block title %}Products{% endblock %}
 {% block content %}
-    <div class="action-header">
-        <h1>Products</h1>
-        <p class="action-note">Browse all products currently available in the shop.</p>
-    </div>
-    <div class="products-layout">
-        <aside class="products-sidebar">
-            <form method="get"
-                  action="{% url 'products' %}"
-                  class="sidebar-filter-form">
-                <input type="hidden" name="search" value="{{ search_query }}">
-                <input type="hidden" name="sort" value="{{ sort_option }}">
-                <h2 class="sidebar-title">Filters</h2>
-                <section class="sidebar-section">
-                    <h3>Categories</h3>
-                    {% for category in all_categories %}
-                        {% if forloop.counter == 6 %}
-                            <button type="button"
-                                    class="sidebar-more-toggle"
-                                    data-show-more
-                                    aria-controls="category-more-options"
-                                    aria-expanded="false">Show more</button>
-                            <div class="sidebar-more-options" id="category-more-options" hidden>
-                        {% endif %}
-                        <label class="sidebar-option">
-                            <input type="checkbox"
-                                   name="category"
-                                   value="{{ category.id }}"
-                                   {% if category.id|stringformat:"s" in selected_categories %}checked{% endif %}>
-                            <span>{{ category.name }}</span>
-                        </label>
-                        {% if forloop.last %}
-                            {% if forloop.counter > 5 %}
+    <div class="products-page">
+        <div class="action-header products-header">
+            <h1>Products</h1>
+            <p class="action-note">Browse all products currently available in the shop.</p>
+        </div>
+        <div class="products-layout">
+            <aside class="products-sidebar">
+                <form method="get"
+                      action="{% url 'products' %}"
+                      class="sidebar-filter-form">
+                    <input type="hidden" name="search" value="{{ search_query }}">
+                    <input type="hidden" name="sort" value="{{ sort_option }}">
+                    <h2 class="sidebar-title">Filters</h2>
+                    <section class="sidebar-section">
+                        <h3>Categories</h3>
+                        {% for category in all_categories %}
+                            {% if forloop.counter == 6 %}
                                 <button type="button"
                                         class="sidebar-more-toggle"
-                                        data-show-less
+                                        data-show-more
                                         aria-controls="category-more-options"
-                                        aria-expanded="true"
-                                        hidden>Show less</button>
-                                </div>
+                                        aria-expanded="false">Show more</button>
+                                <div class="sidebar-more-options" id="category-more-options" hidden>
                             {% endif %}
-                        {% endif %}
-                    {% empty %}
-                        <p class="no-options">No categories available to choose from.</p>
-                    {% endfor %}
-                </section>
-                <section class="sidebar-section">
-                    <h3>Tags</h3>
-                    {% for tag in all_tags %}
-                        {% if forloop.counter == 6 %}
-                            <button type="button"
-                                    class="sidebar-more-toggle"
-                                    data-show-more
-                                    aria-controls="tag-more-options"
-                                    aria-expanded="false">Show more</button>
-                            <div class="sidebar-more-options" id="tag-more-options" hidden>
-                        {% endif %}
-                        <label class="sidebar-option">
-                            <input type="checkbox"
-                                   name="tag"
-                                   value="{{ tag.id }}"
-                                   {% if tag.id|stringformat:"s" in selected_tags %}checked{% endif %}>
-                            <span>{{ tag.name }}</span>
-                        </label>
-                        {% if forloop.last %}
-                            {% if forloop.counter > 5 %}
+                            <label class="sidebar-option">
+                                <input type="checkbox"
+                                       name="category"
+                                       value="{{ category.id }}"
+                                       {% if category.id|stringformat:"s" in selected_categories %}checked{% endif %}>
+                                <span>{{ category.name }}</span>
+                            </label>
+                            {% if forloop.last %}
+                                {% if forloop.counter > 5 %}
+                                    <button type="button"
+                                            class="sidebar-more-toggle"
+                                            data-show-less
+                                            aria-controls="category-more-options"
+                                            aria-expanded="true"
+                                            hidden>Show less</button>
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        {% empty %}
+                            <p class="no-options">No categories available to choose from.</p>
+                        {% endfor %}
+                    </section>
+                    <section class="sidebar-section">
+                        <h3>Tags</h3>
+                        {% for tag in all_tags %}
+                            {% if forloop.counter == 6 %}
                                 <button type="button"
                                         class="sidebar-more-toggle"
-                                        data-show-less
+                                        data-show-more
                                         aria-controls="tag-more-options"
-                                        aria-expanded="true"
-                                        hidden>Show less</button>
+                                        aria-expanded="false">Show more</button>
+                                <div class="sidebar-more-options" id="tag-more-options" hidden>
+                            {% endif %}
+                            <label class="sidebar-option">
+                                <input type="checkbox"
+                                       name="tag"
+                                       value="{{ tag.id }}"
+                                       {% if tag.id|stringformat:"s" in selected_tags %}checked{% endif %}>
+                                <span>{{ tag.name }}</span>
+                            </label>
+                            {% if forloop.last %}
+                                {% if forloop.counter > 5 %}
+                                    <button type="button"
+                                            class="sidebar-more-toggle"
+                                            data-show-less
+                                            aria-controls="tag-more-options"
+                                            aria-expanded="true"
+                                            hidden>Show less</button>
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        {% empty %}
+                            <p class="no-options">No tags available to choose from.</p>
+                        {% endfor %}
+                    </section>
+                    <div class="sidebar-actions">
+                        <button type="submit" class="btn-save sidebar-apply-btn">Apply Filters</button>
+                        {% if search_query or sort_option or selected_categories or selected_tags %}
+                            <a href="{% url 'products' %}" class="link-discard sidebar-clear-btn">Clear all</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </aside>
+            <section class="products-main">
+                <form method="get" action="{% url 'products' %}" class="products-toolbar">
+                    {% for category_id in selected_categories %}
+                        <input type="hidden" name="category" value="{{ category_id }}">
+                    {% endfor %}
+                    {% for tag_id in selected_tags %}
+                        <input type="hidden" name="tag" value="{{ tag_id }}">
+                    {% endfor %}
+                    <div class="search-input-wrap">
+                        <svg class="search-input-icon"
+                             viewBox="0 0 20 20"
+                             fill="none"
+                             aria-hidden="true">
+                            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+                            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                        </svg>
+                        <input type="text"
+                               name="search"
+                               value="{{ search_query }}"
+                               class="search-input"
+                               placeholder="Search by name...">
+                    </div>
+                    <select name="sort" class="search-input toolbar-sort">
+                        <option value="name"
+                                {% if sort_option == 'name' or not sort_option %}selected{% endif %}>Sort by name</option>
+                        <option value="price" {% if sort_option == 'price' %}selected{% endif %}>Sort by price</option>
+                    </select>
+                    <button type="submit" class="btn-save toolbar-apply-btn">Apply</button>
+                    {% if search_query or sort_option or selected_categories or selected_tags %}
+                        <a href="{% url 'products' %}" class="link-discard toolbar-clear-btn">Clear</a>
+                    {% endif %}
+                </form>
+                <div class="products-result-line">
+                    {% if search_query %}
+                        Found <strong>{{ results_count }}</strong> result(s) for "<strong>{{ search_query }}</strong>".
+                    {% else %}
+                        Total products: <strong>{{ results_count }}</strong>
+                    {% endif %}
+                </div>
+                <div class="product-cards-grid products-catalog-grid">
+                    {% for product in products %}
+                        <article class="product-card">
+                            <div class="product-card-top">
+                                <span class="product-card-category">{{ product.category.name }}</span>
+                                <span class="product-card-stock{% if product.stock <= 0 %} is-out{% endif %}">
+                                    {% if product.stock > 0 %}
+                                        {{ product.stock }} in stock
+                                    {% else %}
+                                        Out of stock
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <h2 class="product-card-name">
+                                <a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a>
+                            </h2>
+                            {% if product.description %}
+                                <p class="product-card-description">{{ product.description }}</p>
+                            {% endif %}
+                            {% if product.tags.all %}
+                                <div class="product-card-tags">
+                                    {% for tag in product.tags.all %}
+                                        <span class="product-card-tag">{{ tag.name }}</span>
+                                    {% endfor %}
                                 </div>
                             {% endif %}
-                        {% endif %}
-                    {% empty %}
-                        <p class="no-options">No tags available to choose from.</p>
-                    {% endfor %}
-                </section>
-                <div class="sidebar-actions">
-                    <button type="submit" class="btn-save" style="font-size: 15px;">Apply filters</button>
-                    {% if search_query or sort_option or selected_categories or selected_tags %}
-                        <a href="{% url 'products' %}" class="link-discard">Clear all</a>
-                    {% endif %}
-                </div>
-            </form>
-        </aside>
-        <section class="products-main">
-            <div class="products-result-line">
-                {% if search_query %}
-                    Found <strong>{{ results_count }}</strong> result(s) for "<strong>{{ search_query }}</strong>".
-                {% else %}
-                    Total products: <strong>{{ results_count }}</strong>
-                {% endif %}
-            </div>
-            <form method="get" action="{% url 'products' %}" class="products-toolbar">
-                {% for category_id in selected_categories %}
-                    <input type="hidden" name="category" value="{{ category_id }}">
-                {% endfor %}
-                {% for tag_id in selected_tags %}
-                    <input type="hidden" name="tag" value="{{ tag_id }}">
-                {% endfor %}
-                <input type="text"
-                       name="search"
-                       value="{{ search_query }}"
-                       class="search-input"
-                       placeholder="Search by name...">
-                <select name="sort" class="search-input toolbar-sort">
-                    <option value="name"
-                            {% if sort_option == 'name' or not sort_option %}selected{% endif %}>Sort by name</option>
-                    <option value="price" {% if sort_option == 'price' %}selected{% endif %}>Sort by price</option>
-                </select>
-                <button type="submit" class="btn-save">Apply</button>
-                {% if search_query or sort_option or selected_categories or selected_tags %}
-                    <a href="{% url 'products' %}" class="link-discard">Clear filter</a>
-                {% endif %}
-            </form>
-            <div class="product-cards-grid">
-                {% for product in products %}
-                    <a href="{% url 'product_detail' product.pk %}"
-                       class="product-card-link"
-                       aria-label="Open details for {{ product.name }}">
-                        <article class="product-card">
-                            <p class="product-card-category">{{ product.category.name }}</p>
-                            <h2 class="product-card-name">{{ product.name }}</h2>
-                            <p class="product-card-price">{{ product.price|floatformat:2 }} ₴</p>
+                            <div class="product-card-footer">
+                                <p class="product-card-price">{{ product.price|floatformat:2 }} ₴</p>
+                                {% if user.is_authenticated and not request.user.is_staff %}
+                                    <button type="button"
+                                            class="product-card-btn product-card-btn-buy"
+                                            {% if product.stock <= 0 %}disabled{% endif %}>
+                                        <img src="{% static 'images/cart.svg' %}"
+                                             alt=""
+                                             class="product-card-btn-icon" />
+                                        <span>Buy</span>
+                                    </button>
+                                    {% comment %} {# When cart state is implemented, swap the Buy button above for this stepper:
+                    <div class="product-card-qty">
+                        <button type="button" class="product-card-qty-btn" aria-label="Decrease quantity">&minus;</button>
+                        <span class="product-card-qty-value">1</span>
+                        <button type="button" class="product-card-qty-btn" aria-label="Increase quantity">+</button>
+                    </div>
+                                    #} {% endcomment %}
+                                {% else %}
+                                    <a href="{% url 'product_detail' product.pk %}"
+                                       class="product-card-btn product-card-btn-view">View</a>
+                                {% endif %}
+                            </div>
                         </article>
-                    </a>
-                {% empty %}
-                    <p class="products-empty">No products found in stock.</p>
-                {% endfor %}
-            </div>
-            {% if is_paginated %}
-                <div class="pagination product-list-pagination">
-                    {% if page_obj.has_previous %}
-                        <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_option %}&sort={{ sort_option }}{% endif %}{% for category_id in selected_categories %}&category={{ category_id }}{% endfor %}{% for tag_id in selected_tags %}&tag={{ tag_id }}{% endfor %}">
-                            « Previous
-                        </a>
-                    {% endif %}
-                    <span style="margin: 0 10px;">
-                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-                    </span>
-                    {% if page_obj.has_next %}
-                        <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_option %}&sort={{ sort_option }}{% endif %}{% for category_id in selected_categories %}&category={{ category_id }}{% endfor %}{% for tag_id in selected_tags %}&tag={{ tag_id }}{% endfor %}">
-                            Next »
-                        </a>
-                    {% endif %}
+                    {% empty %}
+                        <p class="products-empty">No products found in stock.</p>
+                    {% endfor %}
                 </div>
-            {% endif %}
-        </section>
+                {% if is_paginated %}
+                    <nav class="pagination product-list-pagination" aria-label="Pagination">
+                        {% if page_obj.has_previous %}
+                            <a class="pagination-btn"
+                               href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_option %}&sort={{ sort_option }}{% endif %}{% for category_id in selected_categories %}&category={{ category_id }}{% endfor %}{% for tag_id in selected_tags %}&tag={{ tag_id }}{% endfor %}">
+                                « Previous
+                            </a>
+                        {% else %}
+                            <span class="pagination-btn is-disabled" aria-disabled="true">« Previous</span>
+                        {% endif %}
+                        <span class="pagination-info">
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+                        {% if page_obj.has_next %}
+                            <a class="pagination-btn"
+                               href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_option %}&sort={{ sort_option }}{% endif %}{% for category_id in selected_categories %}&category={{ category_id }}{% endfor %}{% for tag_id in selected_tags %}&tag={{ tag_id }}{% endfor %}">
+                                Next »
+                            </a>
+                        {% else %}
+                            <span class="pagination-btn is-disabled" aria-disabled="true">Next »</span>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        </div>
     </div>
     <script src="{% static 'js/products.js' %}" defer></script>
 {% endblock %}

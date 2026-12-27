@@ -1,37 +1,177 @@
-{% extends "base.html" %} {% block title %}{{ product.name }}{% endblock %} {% block content %}
-<section class="product-detail-wrap">
-    <p class="product-detail-title">Product detail</p>
-    <div class="product-detail-layout">
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+    <section class="product-detail-wrap">
+        <div class="product-detail-backline">
+            <a href="{% url 'products' %}" class="product-detail-back">
+                <svg class="detail-back-icon"
+                     viewBox="0 0 16 16"
+                     fill="none"
+                     aria-hidden="true">
+                    <path d="M12.5 8H3.5M7 4.5L3.5 8 7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Back to products</span>
+            </a>
+        </div>
         <article class="product-detail-card">
-            <p class="product-detail-category">{{ product.category.name }}</p>
             <h1 class="product-detail-name">{{ product.name }}</h1>
-            <p class="product-detail-stock">In stock: {{ product.stock }} pcs.</p>
-            <p class="product-detail-price">{{ product.price|floatformat:2 }} ₴</p>
-            <section class="product-detail-section">
-                <h2 class="product-detail-section-title">Tags</h2>
-                <div class="product-detail-tags">
-                    {% for tag in product.tags.all %}
-                        <span class="product-detail-tag">{{ tag.name }}</span>
-                    {% empty %}
-                        <span class="product-detail-muted">No tags</span>
-                    {% endfor %}
-                </div>
-            </section>
+            <div class="product-detail-price-row">
+                <p class="product-detail-price">{{ product.price|floatformat:2 }} ₴</p>
+                {% if product.tags.all %}
+                    <div class="product-detail-tags">
+                        {% for tag in product.tags.all %}
+                            <span class="product-detail-tag">{{ tag.name }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <hr class="product-detail-divider" />
             <section class="product-detail-section">
                 <h2 class="product-detail-section-title">Description</h2>
                 <p class="product-detail-description">{{ product.description|linebreaksbr }}</p>
             </section>
+            <div class="detail-info-block">
+                {% if request.user.is_staff %}
+                    <dl class="detail-info-grid detail-info-grid-owner">
+                        <div class="detail-info-item">
+                            <dt>Category</dt>
+                            <dd>
+                                {{ product.category.name }}
+                            </dd>
+                        </div>
+                        <div class="detail-info-item">
+                            <dt>In stock</dt>
+                            <dd>
+                                {{ product.stock }} pcs
+                            </dd>
+                        </div>
+                        <div class="detail-info-item">
+                            <dt>Total shelf value</dt>
+                            <dd>
+                                {{ total_shelf_value|default:"0"|floatformat:2 }} ₴
+                            </dd>
+                        </div>
+                        <div class="detail-info-item">
+                            <dt>Last updated</dt>
+                            <dd>
+                                {{ product.updated_at|date:"M j, Y" }}
+                            </dd>
+                        </div>
+                    </dl>
+                {% elif user.is_authenticated %}
+                    <dl class="detail-info-grid detail-info-grid-three">
+                        <div class="detail-info-item">
+                            <dt>Category</dt>
+                            <dd>
+                                {{ product.category.name }}
+                            </dd>
+                        </div>
+                        <div class="detail-info-item">
+                            <dt>Available</dt>
+                            <dd>
+                                {{ product.stock }} pcs
+                            </dd>
+                        </div>
+                        <div class="detail-info-item">
+                            <dt>In your cart</dt>
+                            <dd>
+                                {{ cart_quantity|default:0 }} pcs
+                            </dd>
+                        </div>
+                    </dl>
+                {% else %}
+                    <dl class="detail-info-grid detail-info-grid-three">
+                        <div class="detail-info-item">
+                            <dt>Category</dt>
+                            <dd>
+                                {{ product.category.name }}
+                            </dd>
+                        </div>
+                        <div class="detail-info-item">
+                            <dt>Available</dt>
+                            <dd>
+                                {{ product.stock }} pcs
+                            </dd>
+                        </div>
+                        <div class="detail-info-item">
+                            <dt>Last updated</dt>
+                            <dd>
+                                {{ product.updated_at|date:"M j, Y" }}
+                            </dd>
+                        </div>
+                    </dl>
+                {% endif %}
+            </div>
+            <hr class="product-detail-divider detail-divider-bottom" />
+            <footer class="product-detail-footer">
+                {% if request.user.is_staff %}
+                    <div class="detail-qty-group">
+                        <span class="detail-qty-title">Quick stock adjust</span>
+                        <div class="detail-qty-stepper">
+                            <button type="button" class="detail-qty-btn" aria-label="Decrease stock">−</button>
+                            <span class="detail-qty-value">{{ product.stock }}</span>
+                            <button type="button" class="detail-qty-btn" aria-label="Increase stock">+</button>
+                        </div>
+                    </div>
+                    <div class="detail-action-buttons">
+                        <a href="{% url 'edit_product' product.pk %}"
+                           class="detail-btn detail-btn-primary">
+                            <svg class="detail-btn-icon"
+                                 viewBox="0 0 16 16"
+                                 fill="none"
+                                 aria-hidden="true">
+                                <path d="M11.333 2A1.886 1.886 0 0 1 14 4.667l-8.333 8.333L2 14l1-3.667L11.333 2Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span>Edit product</span>
+                        </a>
+                        <a href="{% url 'delete_product' product.pk %}"
+                           class="detail-btn detail-btn-danger">
+                            <svg class="detail-btn-icon"
+                                 viewBox="0 0 16 16"
+                                 fill="none"
+                                 aria-hidden="true">
+                                <path d="M2.5 4h11M5.5 4V2.8a.8.8 0 0 1 .8-.8h3.4a.8.8 0 0 1 .8.8V4m1.5 0-.6 9.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span>Delete product</span>
+                        </a>
+                    </div>
+                {% elif user.is_authenticated %}
+                    <div class="detail-qty-group">
+                        <div class="detail-qty-meta">
+                            <span class="detail-qty-title">Quantity</span>
+                            <span class="detail-qty-sub">
+                                {% if remaining_stock == 0 %}0{% elif remaining_stock %}{{ remaining_stock }}{% else %}{{ product.stock }}{% endif %} left to add
+                            </span>
+                        </div>
+                        <div class="detail-qty-stepper">
+                            <button type="button" class="detail-qty-btn" aria-label="Decrease quantity">−</button>
+                            <span class="detail-qty-value">1</span>
+                            <button type="button" class="detail-qty-btn" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="detail-action-buttons">
+                        <button type="button"
+                                class="detail-btn detail-btn-primary"
+                                {% if product.stock <= 0 or remaining_stock == 0 %}disabled{% endif %}>
+                            <img src="{% static 'images/cart.svg' %}"
+                                 alt=""
+                                 class="detail-btn-icon detail-btn-icon-invert" />
+                            <span>Add to cart · {{ product.price|floatformat:2 }} ₴</span>
+                        </button>
+                        {% if cart_quantity %}
+                            <span class="detail-btn detail-btn-secondary detail-btn-disabled"
+                                  aria-disabled="true">View cart</span>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p class="detail-signin-note">Sign in or create an account to add this item to your cart.</p>
+                    <div class="detail-action-buttons">
+                        <a href="{% url 'login' %}" class="detail-btn detail-btn-secondary">Sign in</a>
+                        <a href="{% url 'register' %}" class="detail-btn detail-btn-primary">Sign up</a>
+                    </div>
+                {% endif %}
+            </footer>
         </article>
-        {% if request.user.is_staff %}
-            <aside class="product-detail-actions" aria-label="Product actions">
-                <a href="{% url 'edit_product' product.pk %}" class="btn-save">Edit product</a>
-                <a href="{% url 'delete_product' product.pk %}"
-                   class="product-detail-delete">Delete product</a>
-            </aside>
-        {% endif %}
-    </div>
-    <p class="product-detail-backline">
-        <a href="{% url 'products' %}" class="link-discard">« Back to products</a>
-    </p>
-</section>
+    </section>
 {% endblock %}
