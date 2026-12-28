@@ -1,27 +1,143 @@
-{% extends "base.html" %} {% block title %}Edit product{% endblock %} {% block content %}
-<div class="action-header">
-    <h1>Edit product: {{ product.name }}</h1>
-    <p class="action-note">Change some information about your product and save changes.</p>
-</div>
-<form method="post" action="{% url 'edit_product' product.pk %}">
-    {% csrf_token %}
-    {% for field in form %}
-        <div class="form-group">
-            {{ field.label_tag }}
-            <div class="field-input-group">
-                {{ field }} {% if field.errors %}
-                <ul class="field-errors">
-                    {% for error in field.errors %}
-                        <li>{{ error }}</li>
-                    {% endfor %}
-                </ul>
-                {% endif %}
-            </div>
+{% extends "base.html" %}
+{% block title %}Edit product{% endblock %}
+{% block content %}
+    <section class="product-form-wrap">
+        <div class="product-detail-backline">
+            <a href="{% url 'product_detail' product.pk %}"
+               class="product-detail-back">
+                <svg class="detail-back-icon"
+                     viewBox="0 0 16 16"
+                     fill="none"
+                     aria-hidden="true">
+                    <path d="M12.5 8H3.5M7 4.5L3.5 8 7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Back to product</span>
+            </a>
         </div>
-    {% endfor %}
-    <div class="form-actions">
-        <button type="submit" class="btn-save">Edit product</button>
-        <a href="{% url 'products' %}" class="link-discard">Discard</a>
-    </div>
-</form>
+        <div class="product-form-card">
+            <div class="product-form-header">
+                <h1 class="product-form-title">Edit Product</h1>
+                <p class="product-form-subtitle">Update details, pricing, stock count, or tags for this item.</p>
+            </div>
+            <hr class="product-form-divider" />
+            <form method="post"
+                  action="{% url 'edit_product' product.pk %}"
+                  class="product-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="error-messages">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <div class="pf-field">
+                    <label for="{{ form.name.id_for_label }}" class="pf-label">Product name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <ul class="pf-errors">
+                            {% for error in form.name.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                <div class="pf-field">
+                    <span id="category-group-label" class="pf-label">Category</span>
+                    {% if form.category.field.queryset %}
+                        <div class="pf-category-grid"
+                             role="radiogroup"
+                             aria-labelledby="category-group-label">
+                            {% for value, label in form.category.field.choices %}
+                                {% if value %}
+                                    <label class="pf-category-card">
+                                        <input type="radio"
+                                               name="{{ form.category.html_name }}"
+                                               value="{{ value }}"
+                                               class="pf-hidden-input"
+                                               {% if form.category.value|stringformat:"s" == value|stringformat:"s" %}checked{% endif %}
+                                               {% if form.category.field.required %}required{% endif %} />
+                                        <span>{{ label }}</span>
+                                    </label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="no-options">No categories available to choose from.</p>
+                    {% endif %}
+                    {% if form.category.errors %}
+                        <ul class="pf-errors">
+                            {% for error in form.category.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                <div class="pf-row-two">
+                    <div class="pf-field">
+                        <label for="{{ form.price.id_for_label }}" class="pf-label">Price (₴)</label>
+                        {{ form.price }}
+                        {% if form.price.errors %}
+                            <ul class="pf-errors">
+                                {% for error in form.price.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                    <div class="pf-field">
+                        <label for="{{ form.stock.id_for_label }}" class="pf-label">Stock quantity (pcs)</label>
+                        {{ form.stock }}
+                        {% if form.stock.errors %}
+                            <ul class="pf-errors">
+                                {% for error in form.stock.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="pf-field">
+                    <label for="{{ form.description.id_for_label }}" class="pf-label">Description</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                        <ul class="pf-errors">
+                            {% for error in form.description.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                <hr class="product-form-divider pf-divider-section" />
+                <div class="pf-field">
+                    <span id="tags-group-label" class="pf-label pf-label-tight">Tags</span>
+                    <p class="pf-help">Select highlights to surface this product in catalog filters.</p>
+                    {% if form.tags.field.queryset %}
+                        <div class="pf-tag-list" role="group" aria-labelledby="tags-group-label">
+                            {% for checkbox in form.tags %}
+                                <label class="pf-tag-pill" for="{{ checkbox.id_for_label }}">
+                                    {{ checkbox.tag }}
+                                    <span>{{ checkbox.choice_label }}</span>
+                                </label>
+                            {% endfor %}
+                            {% comment %} {# Once you add a tag creation URL/modal, uncomment this pill:
+                        <a href="#" class="pf-tag-new">+ New tag</a>
+                            #} {% endcomment %}
+                        </div>
+                    {% else %}
+                        <p class="no-options">No tags available to choose from.</p>
+                    {% endif %}
+                    {% if form.tags.errors %}
+                        <ul class="pf-errors">
+                            {% for error in form.tags.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                <hr class="product-form-divider pf-divider-footer" />
+                <div class="product-form-actions">
+                    <a href="{% url 'product_detail' product.pk %}"
+                       class="detail-btn detail-btn-secondary">Cancel</a>
+                    <button type="submit" class="detail-btn detail-btn-primary">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </section>
 {% endblock %}

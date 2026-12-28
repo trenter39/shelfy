@@ -720,6 +720,412 @@ a:hover {
     opacity: 0.45;
 }
 
+/* Add / edit product form */
+.product-form-wrap {
+    max-width: 680px;
+    margin: 20px auto 56px;
+}
+
+.product-form-card {
+    border: 1px solid #e6e0d6;
+    border-radius: 16px;
+    padding: 36px 40px;
+    background-color: var(--color-surface);
+    box-shadow: 0 1px 3px rgba(32, 26, 22, 0.03);
+    box-sizing: border-box;
+}
+
+.product-form-title {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #201a16;
+}
+
+.product-form-subtitle {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #746a5f;
+}
+
+.product-form-divider {
+    border: 0;
+    border-top: 1px solid #ece6dc;
+    margin: 24px 0;
+}
+
+.pf-divider-section {
+    margin: 26px 0 22px;
+}
+
+.pf-divider-footer {
+    margin: 26px 0 22px;
+}
+
+.product-form {
+    margin: 0;
+}
+
+.pf-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.pf-field:last-of-type {
+    margin-bottom: 0;
+}
+
+.pf-row-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pf-label {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #201a16;
+}
+
+.pf-label-tight {
+    margin-bottom: 4px;
+}
+
+.pf-help {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #746a5f;
+}
+
+.pf-field input[type="text"],
+.pf-field input[type="number"],
+.pf-field textarea,
+.pf-field select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2dbd0;
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    color: #201a16;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.45;
+    box-sizing: border-box;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.pf-field input::placeholder,
+.pf-field textarea::placeholder {
+    color: #9a9085;
+}
+
+.pf-field input[type="text"]:focus,
+.pf-field input[type="number"]:focus,
+.pf-field textarea:focus,
+.pf-field select:focus {
+    outline: none;
+    border-color: #a8502c;
+    box-shadow: 0 0 0 3px rgba(168, 80, 44, 0.12);
+}
+
+.pf-field textarea {
+    resize: vertical;
+    min-height: 112px;
+}
+
+/* Category radio cards */
+.pf-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+}
+
+.pf-category-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 14px;
+    border: 1px solid #e2dbd0;
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    color: #3a3129;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.pf-category-card:hover {
+    border-color: #c8beb0;
+    background-color: #faf7f2;
+}
+
+.pf-category-card:has(input:checked) {
+    border-color: #a8502c;
+    background-color: #fcf2ed;
+    color: #a8502c;
+    font-weight: 600;
+}
+
+.pf-category-card:has(input:focus-visible) {
+    outline: 2px solid #a8502c;
+    outline-offset: 2px;
+}
+
+/* Tag pill toggles */
+.pf-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pf-tag-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 16px;
+    border: 1px solid #e2dbd0;
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: #3a3129;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.pf-tag-pill input[type="checkbox"],
+.pf-hidden-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pf-tag-pill:hover {
+    border-color: #c8beb0;
+    background-color: #faf7f2;
+}
+
+.pf-tag-pill:has(input:checked) {
+    border-color: #a8502c;
+    background-color: #fcf2ed;
+    color: #a8502c;
+    font-weight: 600;
+}
+
+.pf-tag-pill:has(input:focus-visible) {
+    outline: 2px solid #a8502c;
+    outline-offset: 2px;
+}
+
+.pf-tag-new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 16px;
+    border: 1px dashed #d69c84;
+    border-radius: 999px;
+    background-color: transparent;
+    color: #a8502c;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.pf-tag-new:hover {
+    background-color: #fcf2ed;
+    border-color: #a8502c;
+    color: #924322;
+}
+
+.pf-errors {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #b42318;
+    font-size: 13px;
+}
+
+.product-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Delete confirmation modal */
+body:has(.delete-modal[open]) {
+    overflow: hidden;
+}
+
+.delete-modal {
+    width: min(460px, calc(100% - 32px));
+    max-width: none;
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    background-color: #fefdfa;
+    color: #201a16;
+    box-shadow:
+        0 0 0 1px #e6e0d6,
+        0 20px 50px rgba(32, 26, 22, 0.16);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.delete-modal::backdrop {
+    background-color: rgba(32, 26, 22, 0.34);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.delete-modal[open] {
+    animation: delete-modal-in 0.16s ease-out;
+}
+
+.delete-modal[open]::backdrop {
+    animation: delete-backdrop-in 0.16s ease-out;
+}
+
+@keyframes delete-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes delete-backdrop-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.delete-modal-inner {
+    padding: 28px;
+}
+
+.delete-modal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.delete-modal-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #faecea;
+    color: #a63d31;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.delete-modal-icon {
+    width: 21px;
+    height: 21px;
+}
+
+.delete-modal-close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #746a5f;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.delete-modal-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+.delete-modal-close:hover {
+    background-color: #f3efe7;
+    color: #201a16;
+}
+
+.delete-modal-title {
+    margin: 0 0 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #201a16;
+}
+
+.delete-modal-text {
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #746a5f;
+}
+
+.delete-modal-actions {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.detail-btn-danger-solid {
+    background-color: #a63d31;
+    color: var(--color-surface);
+    border: 1px solid #a63d31;
+}
+
+.detail-btn-danger-solid:hover {
+    background-color: #8f3328;
+    border-color: #8f3328;
+    color: var(--color-surface);
+}
+
 .products-page {
     max-width: 1152px;
     margin: 16px auto 48px;
@@ -963,11 +1369,14 @@ a:hover {
 }
 
 .error-messages {
-    margin-bottom: 16px;
-    padding: 10px 12px;
-    border: 1px solid var(--color-soft);
-    border-radius: 6px;
-    color: var(--color-ink);
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #f4d2cf;
+    border-radius: 10px;
+    background-color: #fcf0ef;
+    color: #b42318;
+    font-size: 14px;
+    line-height: 1.45;
 }
 
 .error-messages .errorlist {
@@ -1586,5 +1995,34 @@ a:hover {
 
     .detail-cart-controls {
         justify-content: space-between;
+    }
+
+    .product-form-card {
+        padding: 24px 20px;
+    }
+
+    .pf-row-two {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .product-form-actions {
+        justify-content: stretch;
+    }
+
+    .product-form-actions .detail-btn {
+        flex: 1;
+    }
+
+    .delete-modal-inner {
+        padding: 22px 20px;
+    }
+
+    .delete-modal-actions {
+        justify-content: stretch;
+    }
+
+    .delete-modal-actions .detail-btn {
+        flex: 1;
     }
 }

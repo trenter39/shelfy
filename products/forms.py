@@ -7,7 +7,10 @@ class ProductForm(forms.ModelForm):
         fields = ['name', 'description', 'price', 'stock', 'category', 'tags']
 
         widgets = {
-            'description': forms.Textarea(attrs={'rows': 3}),
+            'name': forms.TextInput(attrs={"placeholder": "e.g. Linen Table Runner"}),
+            'price': forms.NumberInput(attrs={"placeholder": "100.00", "step": "0.01"}),
+            'stock': forms.NumberInput(attrs={"placeholder": "23"}),
+            'description': forms.Textarea(attrs={"placeholder": "Write a concise description covering materials, size, or care notes..."}),
             'tags': forms.CheckboxSelectMultiple(),
         }
 

@@ -101,7 +101,7 @@ class ProductUpdateView(OwnerRequiredMixin, UpdateView):
 
 class ProductDeleteView(OwnerRequiredMixin, DeleteView):
     model = Product
-    template_name = 'delete_product.html'
+    http_method_names = ['post']
     success_url = reverse_lazy('products')
 
 class CategoryListView(ListView):
