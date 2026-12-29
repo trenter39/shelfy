@@ -46,37 +46,93 @@ class CustomUserCreationForm(UserCreationForm):
         widgets = {
             "email": forms.EmailInput(
                 attrs={
-                    "placeholder": "raymond@mail.com",
+                    "placeholder": "you@example.com",
                     "autocomplete": "email",
                 }
             ),
         }
-    
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password1"].widget.attrs.update(
+            {
+                "placeholder": "Create a password",
+                "autocomplete": "new-password",
+            }
+        )
+        self.fields["password2"].widget.attrs.update(
+            {
+                "placeholder": "Repeat your password",
+                "autocomplete": "new-password",
+            }
+        )
+
     def clean_email(self):
-        email = self.cleaned_data.get("email").strip().lower()
+        email = self.cleaned_data["email"].strip().lower()
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("An account with this email already exists.")
         return email
 
+
 class UserUpdateForm(forms.ModelForm):
-    email = forms.EmailField(required=True)
+    email = forms.EmailField(
+        required=True,
+        label="Email",
+        widget=forms.EmailInput(
+            attrs={
+                "placeholder": "you@example.com",
+                "autocomplete": "email",
+            }
+        ),
+    )
 
     class Meta:
         model = User
         fields = ['first_name', 'last_name', 'email']
-        widgets = {
-            'first_name': forms.TextInput(),
-            'last_name': forms.TextInput(),
-            'email': forms.EmailInput(),
+        labels = {
+            'first_name': 'First name',
+            'last_name': 'Last name',
         }
+        widgets = {
+            'first_name': forms.TextInput(
+                attrs={
+                    'placeholder': 'e.g. Olena',
+                    'autocomplete': 'given-name',
+                }
+            ),
+            'last_name': forms.TextInput(
+                attrs={
+                    'placeholder': 'e.g. Kovalenko',
+                    'autocomplete': 'family-name',
+                }
+            ),
+        }
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError('An account with this email already exists.')
+        return email
+
 
 class ProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = ['phone', 'city']
         widgets = {
-            'phone': forms.TextInput(),
-            'city': forms.TextInput(),
+            'phone': forms.TextInput(
+                attrs={
+                    'type': 'tel',
+                    'placeholder': '+380 50 123 45 67',
+                    'autocomplete': 'tel',
+                }
+            ),
+            'city': forms.TextInput(
+                attrs={
+                    'placeholder': 'e.g. Kyiv',
+                    'autocomplete': 'address-level2',
+                }
+            ),
         }
 
 class CustomUserChangeForm(UserChangeForm):

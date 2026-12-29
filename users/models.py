@@ -5,7 +5,7 @@ from django.conf import settings
 class UserManager(BaseUserManager):
     use_in_migrations = True
 
-    def create_user(self, username, email, password=None, **extra_fields):
+    def create_user(self, email, password=None, **extra_fields):
         if not email:
             raise ValueError('The email field must be set')
         email = self.normalize_email(email).lower()
@@ -43,4 +43,4 @@ class Profile(models.Model):
     city = models.CharField(max_length=100, blank=True, verbose_name='City')
 
     def __str__(self):
-        return f"User profile {self.user.username}"
+        return f"User profile {self.user.email}"

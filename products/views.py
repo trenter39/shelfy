@@ -146,7 +146,7 @@ class CategoryListView(ListView):
                         output_field=DecimalField(max_digits=16, decimal_places=2),
                     ),
                     Value(Decimal('0.00')),
-                    output_field=Decimal(max_digits=16, decimal_places=2),
+                    output_field=DecimalField(max_digits=16, decimal_places=2),
                 ),
             )
         else:
