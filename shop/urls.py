@@ -14,12 +14,17 @@ from users.views import (
 from orders.views import (
     AddToCartAPIView
 )
+from users.forms import EmailAuthenticationForm
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', RedirectView.as_view(url=reverse_lazy('products'), permanent=False)),
 
-    path('auth/login/', auth_views.LoginView.as_view(template_name='auth/login.html'), name='login'),
+    path('auth/login/', auth_views.LoginView.as_view(
+        template_name='auth/login.html', authentication_form=EmailAuthenticationForm,
+    ),
+    name='login'
+    ),
     path('auth/logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('auth/register/', RegisterView.as_view(), name='register'),
     path('profile/', ProfileView.as_view(), name='profile'),

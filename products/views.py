@@ -1,8 +1,19 @@
+from decimal import Decimal
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.views import View
 from django.urls import reverse_lazy
-from django.db.models import Count, Sum, F
+from django.db.models import (
+    Count,
+    DecimalField,
+    ExpressionWrapper,
+    Sum,
+    F,
+    Min,
+    Q,
+    Value
+)
+from django.db.models.functions import Coalesce
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from .mixins import OwnerRequiredMixin
 from .models import Product, Category, Tag
@@ -109,8 +120,55 @@ class CategoryListView(ListView):
     template_name = 'category_list.html'
     context_object_name = 'categories'
 
+    def is_owner(self):
+        user = self.request.user
+        return user.is_authenticated and user.is_staff
+
     def get_queryset(self):
-        return Category.objects.annotate(product_count=Count('products')).order_by('name')
+        queryset = Category.objects.annotate(
+            product_count=Count('products', distinct=True),
+        )
+
+        if self.is_owner():
+            shelf_value_expr = ExpressionWrapper(
+                F('products__price') * F('products__stock'),
+                output_field=DecimalField(max_digits=16, decimal_places=2),
+            )
+            queryset = queryset.annotate(
+                units_in_stock=Coalesce(
+                    Sum('products__stock', filter=Q(products__stock__gt=0)),
+                    Value(0),
+                ),
+                shelf_value=Coalesce(
+                    Sum(
+                        shelf_value_expr,
+                        filter=Q(products__stock__gt=0),
+                        output_field=DecimalField(max_digits=16, decimal_places=2),
+                    ),
+                    Value(Decimal('0.00')),
+                    output_field=Decimal(max_digits=16, decimal_places=2),
+                ),
+            )
+        else:
+            queryset = queryset.annotate(
+                in_stock_count=Count(
+                    'products',
+                    filter=Q(products__stock__gt=0),
+                    distinct=True,
+                ),
+                start_price=Min(
+                    'products__price',
+                    filter=Q(products__stock__gt=0),
+                ),
+            )
+
+        return queryset.order_by('name')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["is_owner"] = self.is_owner()
+        return context
+        
 
 class CategorySaveView(OwnerRequiredMixin, View):
     def post(self, request, pk=None):
