@@ -117,7 +117,7 @@ class ProductDeleteView(OwnerRequiredMixin, DeleteView):
 
 class CategoryListView(ListView):
     model = Category
-    template_name = 'category_list.html'
+    template_name = 'categories.html'
     context_object_name = 'categories'
 
     def is_owner(self):
@@ -166,7 +166,10 @@ class CategoryListView(ListView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["is_owner"] = self.is_owner()
+        is_owner = self.is_owner()
+        context['is_owner'] = is_owner
+        if is_owner:
+            context['category_form'] = CategoryForm()
         return context
         
 

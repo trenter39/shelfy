@@ -6,7 +6,7 @@ from products.views import (
     UserProductListView, ProductListView, ProductDetailView, ProductCreateView,
     ProductUpdateView, ProductDeleteView,
     CategoryListView, CategoryDetailView,
-    CategorySaveView
+    CategorySaveView, CategoryDeleteView
 )
 from users.views import (
     RegisterView, ProfileView, ProfileEditView
@@ -38,10 +38,10 @@ urlpatterns = [
     path('products/<int:pk>/delete/', ProductDeleteView.as_view(), name='delete_product'),
 
     path('categories/', CategoryListView.as_view(), name='category_list'),
-    path('categories/<slug:slug>/', CategoryDetailView.as_view(), name='category_detail'),
 
     path('categories/save/', CategorySaveView.as_view(), name='category_create'),
-    path('categories/<int:pk>/save', CategorySaveView.as_view(), name='category_edit'),
+    path('categories/<int:pk>/save/', CategorySaveView.as_view(), name='category_edit'),
+    path('categories/<int:pk>/delete/', CategoryDeleteView.as_view(), name='category_delete'),
 
     path('api/cart/add/<int:product_id>', AddToCartAPIView.as_view(), name='api_cart_add')
 ]
