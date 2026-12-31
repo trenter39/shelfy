@@ -48,11 +48,31 @@ class ProductListView(ListView):
     context_object_name = 'products'
     paginate_by = 9
 
+    SORT_OPTIONS = {
+        'name_asc': 'name',
+        'name_desc': '-name',
+        'price_asc': 'price',
+        'price_desc': '-price',
+        'stock_asc': 'stock',
+        'stock_desc': '-stock'
+    }
+
+    def get_template_names(self):
+        if self.request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return [self.partial_template_name]
+        return [self.template_name]
+
     def get_queryset(self):
-        queryset = Product.objects.filter(stock__gt=0).select_related('category').prefetch_related('tags')
+        queryset = (
+            Product.objects.filter(stock__gt=0)
+            .select_related('category')
+            .prefetch_related('tags')
+        )
 
         category_ids = self.request.GET.getlist('category')
         tag_ids = self.request.GET.getlist('tag')
+        search_query = self.request.GET.get('search', '').strip()
+        sort_option = self.request.GET.get('sort', 'name_asc')
 
         if category_ids:
             queryset = queryset.filter(category_id__in=category_ids)
@@ -60,32 +80,27 @@ class ProductListView(ListView):
         if tag_ids:
             queryset = queryset.filter(tags__id__in=tag_ids)
         
-        search_query = self.request.GET.get('search', '')
         if search_query:
-            queryset = queryset.filter(name__icontains=search_query)
+            queryset = queryset.filter(
+                Q(name__icontains=search_query)
+                | Q(description__icontains=search_query)
+                | Q(tags__name__icontains=search_query)
+            )
 
-        sort_option = self.request.GET.get('sort', '')
-        if sort_option == 'name':
-            queryset = queryset.order_by('name')
-        elif sort_option == 'price':
-            queryset = queryset.order_by('price')
-        else:
-            queryset = queryset.order_by('name')
-
-        return queryset.distinct()
+        order_field = self.SORT_OPTIONS.get(sort_option, 'name')
+        return queryset.distinct().order_by(order_field)
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['all_categories'] = Category.objects.all().order_by('name')
         context['all_tags'] = Tag.objects.all().order_by('name')
 
-        context['search_query'] = self.request.GET.get('search', '')
-        context['sort_option'] = self.request.GET.get('sort', '')
+        context['search_query'] = self.request.GET.get('search', '').strip()
+        context['sort_option'] = self.request.GET.get('sort', 'name_asc')
         context['selected_categories'] = self.request.GET.getlist('category')
         context['selected_tags'] = self.request.GET.getlist('tag')
 
-        context['results_count'] = self.get_queryset().count()
-
+        context['results_count'] = context['paginator'].count
         return context
     
 class ProductDetailView(DetailView):

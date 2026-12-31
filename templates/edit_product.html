@@ -2,18 +2,6 @@
 {% block title %}Edit product{% endblock %}
 {% block content %}
     <section class="product-form-wrap">
-        <div class="product-detail-backline">
-            <a href="{% url 'product_detail' product.pk %}"
-               class="product-detail-back">
-                <svg class="detail-back-icon"
-                     viewBox="0 0 16 16"
-                     fill="none"
-                     aria-hidden="true">
-                    <path d="M12.5 8H3.5M7 4.5L3.5 8 7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>Back to product</span>
-            </a>
-        </div>
         <div class="product-form-card">
             <div class="product-form-header">
                 <h1 class="product-form-title">Edit Product</h1>
@@ -71,7 +59,7 @@
                 </div>
                 <div class="pf-row-two">
                     <div class="pf-field">
-                        <label for="{{ form.price.id_for_label }}" class="pf-label">Price (₴)</label>
+                        <label for="{{ form.price.id_for_label }}" class="pf-label">Price (€)</label>
                         {{ form.price }}
                         {% if form.price.errors %}
                             <ul class="pf-errors">

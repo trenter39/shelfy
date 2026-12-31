@@ -1,0 +1,55 @@
+<dialog id="edit-category-modal"
+        class="category-modal"
+        aria-labelledby="edit-category-modal-title"
+        aria-describedby="edit-category-modal-subtitle">
+    <div class="category-modal-inner">
+        <div class="category-modal-header">
+            <div>
+                <h2 id="edit-category-modal-title" class="category-modal-title">Edit category</h2>
+                <p id="edit-category-modal-subtitle" class="category-modal-subtitle">
+                    Update the name or description for this collection
+                </p>
+            </div>
+            <button type="button"
+                    class="delete-modal-close"
+                    data-close-modal
+                    aria-label="Close modal">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+        <hr class="category-modal-divider" />
+        <form method="post"
+              action=""
+              class="category-modal-form"
+              data-category-form
+              novalidate>
+            {% csrf_token %}
+            <div class="error-messages" data-form-errors hidden></div>
+            <div class="pf-field">
+                <label for="{{ form.name.id_for_label }}" class="pf-label">Category name</label>
+                {{ form.name }}
+                <ul class="pf-errors" data-field-errors="name" hidden>
+                </ul>
+            </div>
+            <div class="pf-field">
+                <label for="{{ form.description.id_for_label }}" class="pf-label">
+                    Description <span class="pf-label-optional">(optional)</span>
+                </label>
+                {{ form.description }}
+                <ul class="pf-errors" data-field-errors="description" hidden>
+                </ul>
+            </div>
+            <hr class="category-modal-divider category-modal-divider-footer" />
+            <div class="category-modal-actions">
+                <button type="button"
+                        class="detail-btn detail-btn-secondary"
+                        data-close-modal>Cancel</button>
+                <button type="submit"
+                        class="detail-btn detail-btn-primary"
+                        data-category-submit>Save changes</button>
+            </div>
+        </form>
+    </div>
+</dialog>

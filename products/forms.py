@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.text import slugify
 from .models import Product, Category, Tag
 
 class ProductForm(forms.ModelForm):
@@ -31,11 +32,6 @@ class ProductForm(forms.ModelForm):
             raise forms.ValidationError("Price cannot be negative or zero.")
 
         return price
-
-from django import forms
-from django.utils.text import slugify
-from .models import Category
-
 
 class CategoryForm(forms.ModelForm):
     class Meta:

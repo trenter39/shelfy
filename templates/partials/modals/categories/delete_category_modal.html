@@ -1,0 +1,37 @@
+<dialog id="delete-category-modal"
+        class="delete-modal"
+        aria-labelledby="delete-category-title"
+        aria-describedby="delete-category-desc">
+    <div class="delete-modal-inner">
+        <div class="delete-modal-top">
+            <h2 id="delete-category-title"
+                class="delete-modal-title"
+                data-delete-title>Delete category</h2>
+            <button type="button"
+                    class="delete-modal-close"
+                    data-close-modal
+                    aria-label="Close modal">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+        <p id="delete-category-desc" class="delete-modal-text">
+            This will permanently remove the category. Categories that still contain products cannot be deleted
+        </p>
+        <div class="error-messages" data-delete-errors hidden></div>
+        <form method="post"
+              action=""
+              class="delete-modal-actions"
+              data-category-delete-form>
+            {% csrf_token %}
+            <button type="button"
+                    class="detail-btn detail-btn-secondary"
+                    data-close-modal
+                    autofocus>Cancel</button>
+            <button type="submit"
+                    class="detail-btn detail-btn-danger-solid"
+                    data-delete-submit>Delete category</button>
+        </form>
+    </div>
+</dialog>

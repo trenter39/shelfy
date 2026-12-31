@@ -5,19 +5,17 @@
     <section class="product-detail-wrap">
         <div class="product-detail-backline">
             <a href="{% url 'products' %}" class="product-detail-back">
-                <svg class="detail-back-icon"
-                     viewBox="0 0 16 16"
-                     fill="none"
+                <img src="{% static 'images/arrow.svg' %}"
+                     class="detail-btn-icon detail-back-icon"
+                     alt=""
                      aria-hidden="true">
-                    <path d="M12.5 8H3.5M7 4.5L3.5 8 7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
                 <span>Back to products</span>
             </a>
         </div>
         <article class="product-detail-card">
             <h1 class="product-detail-name">{{ product.name }}</h1>
             <div class="product-detail-price-row">
-                <p class="product-detail-price">{{ product.price|floatformat:2 }} ₴</p>
+                <p class="product-detail-price">€ {{ product.price|floatformat:2 }}</p>
                 {% if product.tags.all %}
                     <div class="product-detail-tags">
                         {% for tag in product.tags.all %}
@@ -49,7 +47,7 @@
                         <div class="detail-info-item">
                             <dt>Total shelf value</dt>
                             <dd>
-                                {{ total_shelf_value|default:"0"|floatformat:2 }} ₴
+                                € {{ total_shelf_value|default:"0"|floatformat:2 }}
                             </dd>
                         </div>
                         <div class="detail-info-item">
@@ -117,23 +115,19 @@
                     <div class="detail-action-buttons">
                         <a href="{% url 'edit_product' product.pk %}"
                            class="detail-btn detail-btn-primary">
-                            <svg class="detail-btn-icon"
-                                 viewBox="0 0 16 16"
-                                 fill="none"
+                            <img src="{% static 'images/pencil.svg' %}"
+                                 class="detail-btn-icon detail-btn-icon-invert"
+                                 alt=""
                                  aria-hidden="true">
-                                <path d="M11.333 2A1.886 1.886 0 0 1 14 4.667l-8.333 8.333L2 14l1-3.667L11.333 2Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
                             <span>Edit product</span>
                         </a>
                         <button type="button"
                                 class="detail-btn detail-btn-danger"
                                 data-open-modal="delete-product-modal">
-                            <svg class="detail-btn-icon"
-                                 viewBox="0 0 16 16"
-                                 fill="none"
+                            <img src="{% static 'images/trash.svg' %}"
+                                 class="detail-btn-icon"
+                                 alt=""
                                  aria-hidden="true">
-                                <path d="M2.5 4h11M5.5 4V2.8a.8.8 0 0 1 .8-.8h3.4a.8.8 0 0 1 .8.8V4m1.5 0-.6 9.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
                             <span>Delete product</span>
                         </button>
                     </div>
@@ -158,7 +152,7 @@
                             <img src="{% static 'images/cart.svg' %}"
                                  alt=""
                                  class="detail-btn-icon detail-btn-icon-invert" />
-                            <span>Add to cart · {{ product.price|floatformat:2 }} ₴</span>
+                            <span>Add to cart · € {{ product.price|floatformat:2 }}</span>
                         </button>
                         {% if cart_quantity %}
                             <span class="detail-btn detail-btn-secondary detail-btn-disabled"
@@ -176,42 +170,7 @@
         </article>
     </section>
     {% if request.user.is_staff %}
-        <dialog id="delete-product-modal"
-                class="delete-modal"
-                aria-labelledby="delete-modal-title"
-                aria-describedby="delete-modal-desc">
-            <div class="delete-modal-inner">
-                <div class="delete-modal-top">
-                    <div class="delete-modal-icon-wrap" aria-hidden="true">
-                        <svg class="delete-modal-icon" viewBox="0 0 24 24" fill="none">
-                            <path d="M3 6h18M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6m2 0-.8 13.1a2 2 0 0 1-2 1.9H9.8a2 2 0 0 1-2-1.9L7 6m3 4.5v5m4-5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <button type="button"
-                            class="delete-modal-close"
-                            data-close-modal
-                            aria-label="Close modal">
-                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                        </svg>
-                    </button>
-                </div>
-                <h2 id="delete-modal-title" class="delete-modal-title">Delete "{{ product.name }}"?</h2>
-                <p id="delete-modal-desc" class="delete-modal-text">
-                    This will permanently remove the product from your catalog and inventory totals. This action cannot be undone.
-                </p>
-                <form method="post"
-                      action="{% url 'delete_product' product.pk %}"
-                      class="delete-modal-actions">
-                    {% csrf_token %}
-                    <button type="button"
-                            class="detail-btn detail-btn-secondary"
-                            data-close-modal
-                            autofocus>Cancel</button>
-                    <button type="submit" class="detail-btn detail-btn-danger-solid">Delete product</button>
-                </form>
-            </div>
-        </dialog>
+        {% include "partials/modals/products/delete_product_modal.html" %}
         <script src="{% static 'js/product_detail.js' %}" defer></script>
     {% endif %}
 {% endblock %}

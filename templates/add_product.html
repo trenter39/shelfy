@@ -2,21 +2,10 @@
 {% block title %}Add product{% endblock %}
 {% block content %}
     <section class="product-form-wrap">
-        <div class="product-detail-backline">
-            <a href="{% url 'products' %}" class="product-detail-back">
-                <svg class="detail-back-icon"
-                     viewBox="0 0 16 16"
-                     fill="none"
-                     aria-hidden="true">
-                    <path d="M12.5 8H3.5M7 4.5L3.5 8 7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>Back to products</span>
-            </a>
-        </div>
         <div class="product-form-card">
             <div class="product-form-header">
-                <h1 class="product-form-title">Add New Product</h1>
-                <p class="product-form-subtitle">Add a new item to your Shelfy catalog with balanced pricing and stock details.</p>
+                <h1 class="product-form-title">Add new product</h1>
+                <p class="product-form-subtitle">Add a new item to your catalogue with balanced pricing and stock details</p>
             </div>
             <hr class="product-form-divider" />
             <form method="post" action="{% url 'add_product' %}" class="product-form">
@@ -68,7 +57,7 @@
                 </div>
                 <div class="pf-row-two">
                     <div class="pf-field">
-                        <label for="{{ form.price.id_for_label }}" class="pf-label">Price (₴)</label>
+                        <label for="{{ form.price.id_for_label }}" class="pf-label">Price (€)</label>
                         {{ form.price }}
                         {% if form.price.errors %}
                             <ul class="pf-errors">
@@ -104,7 +93,6 @@
                 <hr class="product-form-divider pf-divider-section" />
                 <div class="pf-field">
                     <span id="tags-group-label" class="pf-label pf-label-tight">Tags</span>
-                    <p class="pf-help">Select highlights to surface this product in catalog filters.</p>
                     {% if form.has_tags %}
                         <div class="pf-tag-list" role="group" aria-labelledby="tags-group-label">
                             {% for checkbox in form.tags %}
